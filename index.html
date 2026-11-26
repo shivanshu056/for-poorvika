@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Poorvika ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080208;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.container {
+    padding: 35px 15px;
+}
+
+h1 {
+    color: #ff426b;
+    font-size: 32px;
+    text-shadow: 0 0 20px #ff1744;
+    margin-top: 25px;
+    animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+    color: #ffb3c1;
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff1744; }
+    to { text-shadow: 0 0 30px #ff1744; }
+}
+
+.heart-area {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    max-width: 95vw;
+    margin: 40px auto;
+}
+
+.heart-text {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    color: #ff355d;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-shadow: 0 0 8px #ff1744;
+    animation: appear 1s ease forwards;
+    opacity: 0;
+}
+
+@keyframes appear {
+    to { opacity: 1; }
+}
+
+button {
+    border: none;
+    background: linear-gradient(45deg, #ff1744, #ff5c8a);
+    color: white;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 0 20px #ff1744;
+    cursor: pointer;
+    margin: 15px;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#message {
+    display: none;
+    background: #190913;
+    border: 1px solid #ff426b;
+    border-radius: 20px;
+    padding: 22px;
+    margin: 25px auto;
+    max-width: 330px;
+    color: #ffc0cb;
+    line-height: 1.8;
+    animation: appear 1s ease forwards;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    color: #ff426b;
+    animation: floatUp 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    color: #a88a96;
+    font-size: 12px;
+    margin: 40px 0 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>For Poorvika ❤️</h1>
+
+<p class="subtitle">
+A little world made just for you ✨
+</p>
+
+<div class="heart-area" id="heart"></div>
+
+<h2 style="color:#ff6688;">
+You Are Special! 💗
+</h2>
+
+<p class="subtitle">
+Some friendships make life more beautiful.
+</p>
+
+<button onclick="showMessage()">
+Open Your Surprise 🎁
+</button>
+
+<div id="message">
+    <h2>Hey Poorvika! 💗</h2>
+    <br>
+    Just wanted to remind you that
+    you're an amazing friend.
+
+    <br><br>
+
+    Thank you for all the random
+    conversations, silly moments
+    and memories.
+
+    <br><br>
+
+    Never stop being yourself! ✨
+
+    <br><br>
+
+    <b>From: Your Friend ❤️</b>
+</div>
+
+<div class="footer">
+Made with ❤️ and a little bit of code.
+</div>
+
+</div>
+
+<script>
+
+const phrases = [
+"I love you",
+"Best Friends",
+"Te Amo",
+"Je t'aime",
+"Ich liebe dich",
+"Ti amo",
+"Seni seviyorum",
+"Friendship",
+"स्नेह",
+"사랑해",
+"愛してる",
+"Eu te amo",
+"Aku cinta kamu",
+"Always Smile",
+"Stay Happy",
+"You're Amazing",
+"Thank You",
+"Good Vibes",
+"Memories",
+"Forever Friends"
+];
+
+const heart = document.getElementById("heart");
+
+function createHeart() {
+
+    const total = 450;
+
+    for(let i = 0; i < total; i++) {
+
+        const t = Math.random() * Math.PI * 2;
+
+        const x = 16 * Math.pow(Math.sin(t), 3);
+
+        const y = -(13 * Math.cos(t)
+        - 5 * Math.cos(2*t)
+        - 2 * Math.cos(3*t)
+        - Math.cos(4*t));
+
+        const span = document.createElement("span");
+
+        span.className = "heart-text";
+
+        span.innerText =
+        phrases[Math.floor(Math.random()*phrases.length)];
+
+        const scale = 8.5;
+
+        span.style.left =
+        (160 + x * scale) + "px";
+
+        span.style.top =
+        (160 + y * scale) + "px";
+
+        span.style.animationDelay =
+        (Math.random()*3) + "s";
+
+        span.style.fontSize =
+        (8 + Math.random()*4) + "px";
+
+        heart.appendChild(span);
+    }
+}
+
+function showMessage() {
+
+    const msg = document.getElementById("message");
+
+    msg.style.display = "block";
+
+    for(let i = 0; i < 25; i++) {
+        setTimeout(createFloating, i*100);
+    }
+}
+
+function createFloating() {
+
+    const item = document.createElement("div");
+
+    item.className = "floating";
+
+    item.innerText = Math.random() > 0.5 ? "❤️" : "✨";
+
+    item.style.left = Math.random()*100 + "vw";
+
+    item.style.fontSize =
+    (15 + Math.random()*20) + "px";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 5000);
+}
+
+createHeart();
+
+setInterval(createFloating, 700);
+
+</script>
+
+</body>
+  </html>
